@@ -1,0 +1,118 @@
+/* --- MOBILE VIEW (Mobile-first, no query) --- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    scroll-behavior: smooth;
+}
+
+.skip {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.skip:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    background: #000;
+    color: #fffca3;
+    padding: 10px;
+}
+
+header, footer {
+    background-color: #222;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Một cột cho mobile */
+    gap: 10px;
+    padding: 10px;
+}
+
+figure {
+    background-color: white;
+    border: 2px solid #ccc;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+/* --- TABLET VIEW (772px) --- */
+@media (min-width: 772px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); /* Hai cột */
+    }
+
+    figure {
+        border-radius: 50%; /* Hình tròn */
+        aspect-ratio: 1 / 1;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    figure:last-of-type {
+        grid-column: span 2; /* Phần tử cuối chiếm cả 2 cột */
+        border-radius: 20px; /* Reset hình tròn cho cái cuối để dễ đọc nội dung */
+        aspect-ratio: auto;
+    }
+}
+
+/* --- LARGE SCREEN VIEW (992px) --- */
+@media (min-width: 992px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr); /* Ba cột */
+    }
+
+    figure {
+        border-radius: 0; /* Xóa bo góc */
+        aspect-ratio: auto;
+    }
+
+    figure:nth-child(3n) {
+        grid-column: span 2; /* Mỗi phần tử thứ 3 chiếm 2 cột */
+    }
+
+    figure:last-of-type {
+        grid-column: auto; /* Reset lại thuộc tính của tablet */
+    }
+}
+
+/* --- PREFERS REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* Tắt hiệu ứng cuộn mượt */
+    }
+}
+
+/* --- DARK MODE SETTINGS --- */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+    }
+
+    figure {
+        background-color: #1e1e1e; /* Màu tối cho figure */
+        color: #fffca3; /* Chữ vàng nhạt/sáng */
+        border-color: #000000; /* Viền đen */
+    }
+
+    figcaption p {
+        color: #fffca3;
+    }
+}
